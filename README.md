@@ -2,7 +2,9 @@
 
 > **Run anywhere. Persist on-chain.**
 
-**ic-cell** は、[denoland/celld](https://github.com/denoland/celld) の高速なオフチェーン実行環境（Cloudflare Workers / Durable Objects 互換）と、[humandebri/ic-sqlite-vfs](https://github.com/humandebri/ic-sqlite-vfs) による Internet Computer (ICP) 上の永続化・合意済み状態を組み合わせた **ICP-backed Durable Objects** 基盤です。
+**ic-cell** は、[denoland/celld](https://github.com/denoland/celld) のようなオフチェーン実行環境（Cloudflare Workers / Durable Objects スタイル）から、[humandebri/ic-sqlite-vfs](https://github.com/humandebri/ic-sqlite-vfs) による Internet Computer (ICP) 上の永続化・合意済み状態を扱うための **ストレージ・LTXレプリケーションアダプタのプロトタイプ** です。
+
+> **現在の実装範囲（Prototype）**: `ic-sqlite-vfs` 搭載の状態管理 Canister（SQL / CAS / Lease・Fencing Epoch）、Rust クライアント（`object_store::ObjectStore` アダプタ・LTX1 エンコーダ/レプリケーション）、TypeScript `IC_DB` バインディング、および PocketIC E2E テストを実装済みです（`denoland/celld` 本体への `StorageBackend::Ic` 統合はロードマップ Phase 6 の構想段階です）。
 
 実行環境は自由に選べる（Self-hosted）一方で、重要な状態は ICP のコンセンサスと Stable Memory 上に永続化されます。
 
